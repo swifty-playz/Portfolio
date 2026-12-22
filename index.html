@@ -40,15 +40,15 @@
 
     <!-- Home -->
     <main id="home">
-      <h3>Frontend Software Developer</h3>
+      <h3>Software & Web Developer</h3>
 
       <div class="intro">
         <img class="code-background" src="images/ui/code-background.png" alt="Background image">
         <div class="primary">
           <h1>Welcome to My Portfolio!</h1>
           <p>
-            I am Ethan Sikes, a hard-working computer science college student.<br>
-            Actively learning and getting better to become a capable frontend software developer. <br>
+            I am Ethan Sikes, a computer science student at Palomar College<br>
+            building data tools, web apps, and interactive software.<br>
           </p>
         </div>
       </div>
@@ -76,69 +76,116 @@
     </main>
     
     <!-- About -->
-    <section id="about">
-      <div class="about">
-        <h2>Ethan Sikes</h2>
-        <p> - Student at Palomar College, San Marcos</p>
-        <p> - Strong passion for programming</p>
-        <p> - Constantly working on projects from API work to video games and more</p>
-        <p> - Seeking a remote position at the entry or junior level</p>
-        <p> - Am able to quickly adapt to new languages and data bases</p>
-
-        <div class="tallImg">
-          <img src="images/ethan/bengals super bowl.jpg" alt="A picture of me at the 2022 Bengals versus Rams Super Bowl">
-          <img src="images/ethan/pop warner football.jpg" alt="An old picture of me when I played Pop Warner tackle football">
+    <section id="about" class="about">
+      <h2>About Me</h2>
+      
+      <div class="card-grid">
+        <div class="card">
+          <h4>Ethan Sikes</h4>
+          <div class="pill-list">
+            <span><b>Computer Science student</b> pursuing an Associate's degree at Palomar College in San Marcos, CA</span>
+            <span><b>Builder & developer</b> creating SQLite database tools, responsive web apps, C++ simulations, and 2D games</span>
+            <span><b>Fast learner</b> comfortable adapting quickly to new languages, frameworks, and relational database schemas</span>
+            <span><b>Actively seeking</b> freelance web or data tooling projects, internships, and entry-level/junior software roles</span>
+          </div>
         </div>
+      </div>
 
-        <div class="longImg">
-          <img src="images/ethan/5 puppies.jpg" alt="A picture of my dogs">
-          <img src="images/ethan/jujutsu kaisen move.jpg" alt="A picture of me with my friends after watching 'JUJUTSU KAISEN: Hidden Inventory / Premature Death' in theatres">
-        </div>
+      <div class="tallImg">
+        <img src="images/ethan/bengals super bowl.jpg" alt="A picture of me at the 2022 Bengals versus Rams Super Bowl">
+        <img src="images/ethan/pop warner football.jpg" alt="An old picture of me when I played Pop Warner tackle football">
+      </div>
+
+      <div class="longImg">
+        <img src="images/ethan/5 puppies.jpg" alt="A picture of my dogs">
+        <img src="images/ethan/jujutsu kaisen move.jpg" alt="A picture of me with my friends after watching 'JUJUTSU KAISEN: Hidden Inventory / Premature Death' in theatres">
       </div>
     </section>
     
     <!-- Projects -->
-    <section id="projects">
-      <h3>Game Jam Projects</h3>
-      <div class="projects">
-        <h2>The Accused Reverend</h2>
-        <p>
-          - Built using the Godot game engine with GDScript<br>
-          - Learned to build enemy AI and NPC pathfinding<br>
-          - Implemented multiple systems including detection, behavior, and dynamic cutscenes<br>
-          - Worked under a strict deadline to deliver a complete playable game
-        </p>
-        <a href="https://swifty-playz.itch.io/the-accused-reverend" style="text-decoration: underline">Itch.io Page</a>
-        <img style="width: 200px; height: 200px" src="images/projects/accusedReverend.png" alt="Screenshot from The Accused Reverend game">
-
+    <section id="projects" class="projects">
+      <h2>Game Jam Projects</h2>
+      
+      <div class="projects-grid">
+        
+        <!-- Row 1: DataMon -->
+        <div class="card project-featured">
+          <a href="#" target="_blank" rel="noopener">
+            <h4>DataMon</h4>
+          </a>
+          <div class="pill-list">
+            <span>Built using a base index.html page with JavaScript handling the core logic</span>
+            <span>Allows users to choose a franchise to explore (such as Pokemon or Digimon)</span>
+            <span>Fetches live data from public REST APIs to display character stats and details</span>
+            <span>Implemented data fetching, selection, filtering, and data transformation</span>
+          </div>
+          <!-- <img class="project-img" src="images/projects/datamon.png" alt="Screenshot from DataMon"> -->
+        </div>
+      
+      <!-- Row 2 (Left): JSON Data Entry Tool -->
+      <div class="card">
+        <a href="#" target="_blank" rel="noopener">
+          <h4>JSON Data Entry Tool</h4>
+        </a>
+        <div class="pill-list">
+          <span>Built in Python to create, validate, and edit structured JSON databases</span>
+          <span>Automates schema generation to reduce manual setup and formatting errors</span>
+        </div>
+        <img style="" src="" alt="">
+      </div>
+      
+      <!-- Row 2 (Right): SQL Data Entry Tool -->
+      <div class="card">
+        <a href="#" target="_blank" rel="noopener">
+          <h4>SQL Data Entry Tool</h4>
+        </a>
+        <div class="pill-list">
+          <span>Python CLI utility for managing and populating relational SQLite databases</span>
+          <span>Validates structured inputs before inserting records into database tables</span>
+        </div>
+        <img style="" src="" alt="">
+      </div>
+      
+      <!-- Row 3 (Left): RPS Tournament Manager -->
+      <div class="card">
+        <a href="#" target="_blank" rel="noopener">
+          <h4>RPS Tournament Manager (Class Project)</h4>
+        </a>
+        <div class="pill-list">
+          <span>Built in Python using core data structures to run multi-round elimination brackets</span>
+          <span>Tracks player records, match history, and tournament progression automatically</span>
+        </div>
+        <img style="" src="" alt="">
+      </div>
+      
+      <!-- Row 3 (Right): C++ Traffic Simulator -->
+      <div class="card">
+        <a href="#" target="_blank" rel="noopener">
+          <h4>C++ Traffic Simulator (Class Lab)</h4>
+        </a>
+        <div class="pill-list">
+          <span>Object-oriented C++ simulation modeling multi-lane intersection traffic flow</span>
+          <span>Manages signal timing cycles, vehicle queues, and throughput metrics</span>
+        </div>
+        <img style="" src="" alt="">
+      </div>
+      
+      <!-- Row 4: The Accused Reverend -->
+      <div class="card project-featured">
+        <a href="https://swifty-playz.itch.io/the-accused-reverend">
+          <h4>The Accused Reverend</h4>
+        </a>
+        <div class="pill-list">
+          <span>Built using the Godot game engine with GDScript</span>
+          <span>Learned to build enemy AI and NPC pathfinding</span>
+          <span>Implemented multiple systems including detection, behavior, and dynamic cutscenes</span>
+          <span>Worked under a strict deadline to deliver a complete playable game</span>
+        </div>
+        <img class="project-img" src="images/projects/accusedReverend.png" alt="Screenshot from The Accused Reverend">
+      </div>
+      
+      
 <!--
-        <h2>Holly Jolly Hunt</h2>
-        <p>
-          - Built using JavaScript and HTML Canvas<br>
-          - Developed scene management and player controls<br>
-          - Implemented a scoring system and win/lose conditions<br>
-          - Gained new experience in JavaScript game development
-        </p>
-        <a href="https://swifty-playz.itch.io/holly-jolly-hunt" style="text-decoration: underline">Itch.io Page</a>
-        <a href="https://github.com/swifty-playz/Holly-Jolly-Hunt" style="text-decoration: underline; display: block">Github Page</a>
-        <img style="width: 200px; height: 200px" src="images/projects/hollyJollyHunt.png" alt="Screenshot from Holly Jolly Hunt game">
--->
-
-<!--
-        <h2>Elemental Shift</h2>
-        <p>
-          - Built using JavaScript and HTML Canvas<br>
-          - Used previous experience to create a more complex game<br>
-          - Implemented increasing difficulty, multiple enemy types, and player abilities<br>
-          - Enhanced skills in game design and programming
-        </p>
-        <a href="https://swifty-playz.itch.io/elemental-shift" style="text-decoration: underline">Itch.io Page</a>
-        <a href="https://github.com/swifty-playz/GDKO-2026---Round-1-Game" style="text-decoration: underline; display: block">Github Page</a>
-        <img style="width: 200px; height: 200px" src="images/projects/elementalShift.png" alt="Screenshot from Elemental Shift game">
--->
-
-
-
         <h3>Personal Projects</h3>
         <h2>DataMon</h2>
         <p>
@@ -149,7 +196,7 @@
         </p>
         <a href="https://github.com/swifty-playz/DataMon" style="text-decoration: underline">Github Page</a>
         <img style="width: 200px; height: 200px" src="images/projects/dataMonImg.png" alt="Screenshot from DataMon project">
-
+-->
         <!--
         <h2>RightFlight</h2>
         <p>
@@ -161,22 +208,7 @@
         <a href="" style="text-decoration: underline">Github Page</a>
         <img style="width: px; height: px" src="" alt="Screenshot from RightFlight project">
         -->
-
-
-
-<!--
-        <h3>School Projects</h3>
-        <h2>Video Game Review Website</h2>
-        <p>
-          - Built using HTML, CSS, and JS in high school<br>
-          - Created a responsive website<br>
-          - Used Github for version control and deployment
-        </p>
-        <a href="https://github.com/swifty-playz/Ethan-s-Game-Reviews" style="text-decoration: underline">Github Page</a>
--->
-        <!--
-        <img style="width: px; height: px" src="" alt="Screenshot from Video Game Review Website">
-        -->
+<!--<h3>School Projects</h3> -->
       </div>
     </section>
     
@@ -184,11 +216,11 @@
     <section id="skills" class="skills">
       <h2>Technical Skills</h2>
       
-      <div class="skills-grid">
+      <div class="card-grid">
         <!-- Category 1 -->
-        <div class="skill-card">
+        <div class="card">
           <h4>Languages</h4>
-          <div class="skill-pills">
+          <div class="pill-list">
             <span>Python</span>
             <span>C++</span>
             <span>Java</span>
@@ -200,9 +232,9 @@
         </div>
         
         <!-- Category 2 -->
-        <div class="skill-card">
+        <div class="card">
           <h4>Databases &amp; Web</h4>
-          <div class="skill-pills">
+          <div class="pill-list">
             <span>SQLite</span>
             <span>Relational Schema Design</span>
             <span>REST APIs</span>
@@ -212,9 +244,9 @@
         </div>
         
         <!-- Category 3 -->
-        <div class="skill-card">
+        <div class="card">
           <h4>Tools &amp; Environments</h4>
-          <div class="skill-pills">
+          <div class="pill-list">
             <span>Git &amp; GitHub</span>
             <span>Linux / Raspberry Pi</span>
             <span>CLI / Bash</span>
@@ -226,36 +258,13 @@
     </section>
     
     <!-- Contact -->
-    <section id="contact">
-      <div class="contact">
-        <h2>Contact Me</h1>
+    <section id="contact" class="contact">
+      <h2>Contact Me</h2>
 
-        <div class="ideals">
-          <div class="openTo">
-            <p>
-              I am currently open to:<br>
-              - Internships<br>
-              - Entry-level/Junior positions<br>
-              - Part-time or full-time roles<br>
-              - Remote work (based in California)<br>
-              - Freelance projects<br>
-            </p>
-          </div>
+      <div class="card contact-card">
+        <p>Open to freelance projects, internships, and entry-level roles. Feel free to reach out:</p>
 
-          <div class="interests">
-            <p>
-              Areas of interest include:<br>
-              - Software development<br>
-              - Web development<br>
-              - Game development
-            </p>
-          </div>
-        </div>
-
-        <p>I am open to opportunities and collaborations. Feel free to reach out to me through the following contact methods:</p>
-        
         <ul>
-
           <li>
             <a href="mailto:ethansikes2007@icloud.com">
               <img src="images/ui/email-logo.png" alt="Email logo">
@@ -276,9 +285,7 @@
             </a>
             <p>GitHub</p>
           </li>
-
         </ul>
-
       </div>
     </section>
 

@@ -79,6 +79,11 @@ h3 {
 [data-theme="dark"] #theme-toggle:hover {
     color: #0b1912;
 }
+[data-theme="dark"] .contact img,
+[data-theme="dark"] .actions img {
+    filter: invert(0.88);
+    transition: filter 0.25s ease;
+}
 
 /* =========================================
    3. HEADER, NAVIGATION & THEME TOGGLE
@@ -253,6 +258,15 @@ nav ul li .menu-close {
     text-align: center;
 }
 
+.about-card {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: left;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
 .about .tallImg {
     display: flex;
     justify-content: center;
@@ -275,6 +289,11 @@ nav ul li .menu-close {
     height: 300px;
 }
 
+.about .pill-list {
+    flex-direction: column;
+    align-items: flex-start;    /* Shrinks each box to fit its text instead of stretching full width */
+}
+
 .projects {
     text-align: center;
 }
@@ -284,53 +303,32 @@ nav ul li .menu-close {
     margin: 1em auto 0 auto;
 }
 
-.skills {
-    text-align: center;
+.projects .project-img {
+    width: 200px;
+    height: 200px;
+    border-radius: 8px;
 }
 
-.skills-grid {
+.projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
     max-width: 950px;
     margin: 2rem auto 0 auto;
     padding: 0 1rem;
 }
 
-.skill-card {
-    background-color: var(--surface-color);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 1.5rem;
-    text-align: left;
-    transition: transform 0.2s ease, border-color 0.2s ease;
+.project-featured {
+    grid-column: 1 / -1;    /* Spans full width across Row 1 */
 }
 
-.skill-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--accent-color);
+.projects .pill-list {
+    flex-direction: column;
+    align-items: flex-start;    /* Shrinks each box to fit its text instead of stretching full width */
 }
 
-.skill-card h4 {
-    margin: 0 0 1rem 0;
-    font-size: 1.15rem;
-    color: var(--accent-color);
-}
-
-.skill-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
-.skill-pills span {
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    border: 1px solid var(--border-color);
-    padding: 0.35rem 0.75rem;
-    border-radius: 8px;
-    font-size: 0.875rem;
-    font-weight: 500;
+.skills {
+    text-align: center;
 }
 
 .soft-skills {
@@ -362,9 +360,85 @@ nav ul li .menu-close {
     margin: 0;
 }
 
+.contact-card {
+    max-width: 550px;
+    margin: 2rem auto 0 auto;
+    text-align: center;
+}
+
+.contact-card > p {
+    color: var(--text-muted);
+    margin: 0 0 1.5rem 0;
+}
+
+.contact ul li a p {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-top: 0.35rem;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 950px;
+    margin: 2rem auto 0 auto;
+    padding: 0 1rem;
+}
+
+.card {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: left;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    margin-bottom: 1.5rem;
+}
+
+.card a {
+    text-decoration: underline;
+    text-decoration-color: var(--accent-color);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-color);
+}
+
+.card h4 {
+    margin: 0 0 1rem 0;
+    font-size: 1.15rem;
+    color: var(--accent-color);
+}
+
+.pill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.pill-list span {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 0.35rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
 /* =========================================
    6. DESKTOP RESPONSIVE BREAKPOINTS
    ========================================= */
+@media (max-width: 768px) {
+    .projects-grid {
+        grid-template-columns: 1fr; /* Stacks into 1 column on phones */
+    }
+}
+   
 @media (min-width: 798px) {
     .hide-desktop {
         display: none;
@@ -390,12 +464,6 @@ nav ul li .menu-close {
 
     nav ul li a {
         font-size: 1rem;
-    }
-
-    .ideals {
-        display: flex;
-        justify-content: center;
-        gap: 4em;
     }
 }
 
