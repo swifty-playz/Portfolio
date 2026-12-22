@@ -288,6 +288,59 @@ nav ul li .menu-close {
     text-align: center;
 }
 
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 950px;
+    margin: 2rem auto 0 auto;
+    padding: 0 1rem;
+}
+
+.skill-card {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: left;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-color);
+}
+
+.skill-card h4 {
+    margin: 0 0 1rem 0;
+    font-size: 1.15rem;
+    color: var(--accent-color);
+}
+
+.skill-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.skill-pills span {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 0.35rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.soft-skills {
+    max-width: 850px;
+    margin: 2rem auto 0 auto;
+    padding: 0 1rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
 .contact {
     text-align: center;
 }
