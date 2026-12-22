@@ -1,48 +1,59 @@
+/* =========================================
+   1. THEME VARIABLES (LIGHT & DARK GREEN)
+   ========================================= */
 :root {
-    --bg-color: #f3f7f4;    /* Soft sage-white background (less bright than pure weight) */
-    --surface-color: #ffffff;   /* */
-    --text-color: #18241e;  /* Deep forest-charcoal text */
-    --text-muted: #4a5e54;  /* Softer green-gray for paragraphs */
-    --accent-color: #256f4e;    /* Rich forest green */
-    --accent-hover: #1b543b;    /* Darker green on hover */
-    --border-color: rgba(24, 36, 30, 0.14); /* Subtle green-tinted divider line */
+    --bg-color: #f3f7f4;
+    --surface-color: #ffffff;
+    --text-color: #18241e;
+    --text-muted: #4a5e54;
+    --accent-color: #256f4e;
+    --accent-hover: #1b543b;
+    --border-color: rgba(24, 36, 30, 0.14);
 }
 
 [data-theme="dark"] {
-    --bg-color: #0e1612;    /* Deep dark forest slate */
-    --surface-color: #17241e;   /* Elevated dark green surface */
-    --text-color: #e6f0eb;  /* Soft off-white text */
-    --text-muted: #9bb3a7;  /* Muted sage text */
-    --accent-color: #3ecf8e;    /* Crisp emerald green for dark mode contrast */
-    --accent-hover: #2eb87a;    /*  */
-    --border-color: rgba(230, 240, 235, 0.14); /*  */
+    --bg-color: #0e1612;
+    --surface-color: #17241e;
+    --text-color: #e6f0eb;
+    --text-muted: #9bb3a7;
+    --accent-color: #3ecf8e;
+    --accent-hover: #2eb87a;
+    --border-color: rgba(230, 240, 235, 0.14);
 }
 
-#theme-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--border-color);
-    border-radius: 999px;
-    padding: 0.35rem 0.85rem;
-    cursor: pointer; 
-    font-size: 0.85rem;
-    font-weight: 600;
-    font-family: inherit;
-    color: var(--accent-color);
-    background-color: var(--surface-color);
-    border: 1.5px solid var(--accent-color);
-    transition: background-color 0.2s, color 0.2s, transform 0.15s;
-}
-
-#theme-toggle:hover {
-    background-color: var(--accent-color);
-    color: #ffffff;
-    transform: translateY(-1px);
-}
-
+/* =========================================
+   2. BASE & GLOBAL STYLES
+   ========================================= */
 html {
     scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Space Grotesk", sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.wrap {
+    margin: 0.5em;
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--accent-color);
+}
+
+img {
+    width: 48px;
+    height: 48px;
 }
 
 section {
@@ -51,24 +62,52 @@ section {
     border-top: 1px solid var(--border-color);
 }
 
-#home {
+h3 {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    text-align: center;
+    border-radius: 10px;
+    width: fit-content;
+    padding: 0.25em 2em;
     position: relative;
-    min-height: 55vh;   /* Gives the curved graphic room to finish before #about starts */
+    left: 50%;
+    transform: translateX(-50%);
 }
 
-.wrap {
-    margin: .5em;
-}
-    
-a {
-    text-decoration: none;
-    color: black;
-    cursor: pointer;
+[data-theme="dark"] h3,
+[data-theme="dark"] .intro-buttons a,
+[data-theme="dark"] #theme-toggle:hover {
+    color: #0b1912;
 }
 
+/* =========================================
+   3. HEADER, NAVIGATION & THEME TOGGLE
+   ========================================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--bg-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 2rem;
+}
+
+header .my-portfolio {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.header-right,
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+/* Mobile Slide-Out Drawer */
 nav ul {
     list-style: none;
-    background: #fefff5;
     background-color: var(--surface-color);
     text-align: right;
     margin: 0;
@@ -81,150 +120,168 @@ nav ul {
     transform: translateX(100%);
     transition: transform 0.5s ease-in-out;
     z-index: 999;
-
-    li {
-        padding: .5em 0 0 0;
-        margin: 1em 0 0 0;
-        a {
-            font-size: 1.5rem;
-            font-weight: bold;
-        }
-
-        .menu-close {
-            position: fixed;
-            top: 1em;
-            right: 1em;
-            margin-bottom: auto;
-        }
-    }
+    border-left: 1px solid var(--border-color);
 }
 
-header {
-    display: flex;
-    justify-content: space-between;
-    background-color: var(--bg-color);
-    border-bottom: 1px solid var(--border-color);
-    align-items: center;
-    padding: 1rem 2rem;
-
-    .my-portfolio {
-        padding-top: .4em;
-        font-size: 1.5rem;
-        font-weight: bold;
-    }
-}
-
-img {
-    width: 48px;
-    height: 48px;
-}
-
-body {
-    font-family: "Space Grotesk";
-    
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-.code-background {
-    z-index: -1;
-    width: 100%;
-    height: auto;
-    
-    position: absolute;
-}
-
-.open {
+nav ul.open {
     transform: translateX(0);
 }
 
-h3 {
+nav ul li {
+    padding: 0.5em 0 0 0;
+    margin: 1em 0 0 0;
+}
+
+nav ul li a {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+nav ul li .menu-close {
+    position: fixed;
+    top: 1em;
+    right: 1em;
+}
+
+/* Dark / Light Mode Toggle Button */
+#theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--accent-color);
+    background-color: var(--surface-color);
+    border: 1.5px solid var(--accent-color);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+#theme-toggle:hover {
     background-color: var(--accent-color);
     color: #ffffff;
-    
-    text-align: center;
-    border-radius: 10px;
-    width: fit-content;
-    padding: 0 2em;
+    transform: translateY(-1px);
+}
+
+/* =========================================
+   4. HOME / HERO SECTION
+   ========================================= */
+#home {
     position: relative;
-    left: 50%;
-    transform: translateX(-50%);
+    min-height: 55vh;
 }
 
-[data-theme="dark"] h3,
-[data-theme="dark"] .intro-buttons a {
-    color: #0b1912; /* Dark text on bright emerald buttons for clean readability */
-}
-[data-theme="dark"] #theme-toggle:hover {
-    color: #0b1912;
-}
-
-.intro-buttons a {
-    background-color: var(--accent-color);
-    color: #ffffff;
-}
-
-.intro-buttons a:hover {
-    background-color: var(--accent-hover);
+.code-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    z-index: -1;
 }
 
 .intro {
     display: block;
+}
 
-    img {
-        position: absolute;
-        height: 50vh;
-        z-index: -1;
-        border-radius: 100% 0 100% 0;
-        opacity: 0.5;
-        object-fit: cover;
-        object-position: center;
-    }
+.intro img {
+    position: absolute;
+    height: 50vh;
+    z-index: -1;
+    border-radius: 100% 0 100% 0;
+    opacity: 0.5;
+    object-fit: cover;
+    object-position: center;
+}
 
-    .primary {
-        text-align: center;
+.intro .primary {
+    text-align: center;
+}
 
-        h1 {
-            text-align: center;
-        }
+.intro .primary h1 {
+    text-align: center;
+}
 
-        img {
-            display: none;
-        }
-    }
+.intro .primary img {
+    display: none;
 }
 
 .intro-buttons {
     display: flex;
     justify-content: center;
     gap: 2em;
+}
 
-    a {
-        /*background-color: #4c9ece;*/
-        padding: 1em 2em;
-        border-radius: 10px;
-        font-weight: bold;
-    }
+.intro-buttons a {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    padding: 1em 2em;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+.intro-buttons a:hover {
+    background-color: var(--accent-hover);
+    color: #ffffff;
+    transform: translateY(-2px);
 }
 
 .actions {
     display: block;
     text-align: center;
+}
 
-    .arrow {
-        margin: 2em 0 0 0;
-        animation: bounce 1.5s infinite;
-    }
+.actions .arrow {
+    margin: 2em 0 0 0;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* =========================================
+   5. ABOUT, PROJECTS, SKILLS & CONTACT
+   ========================================= */
+.about {
+    text-align: center;
+}
+
+.about .tallImg {
+    display: flex;
+    justify-content: center;
+}
+
+.about .tallImg img {
+    width: 225px;
+    height: 325px;
+}
+
+.about .longImg {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.about .longImg img {
+    width: 450px;
+    height: 300px;
 }
 
 .projects {
     text-align: center;
+}
 
-    img {
-        display: block;
-        margin: 1em auto 0 auto;
-    }
+.projects img {
+    display: block;
+    margin: 1em auto 0 auto;
 }
 
 .skills {
@@ -233,62 +290,28 @@ h3 {
 
 .contact {
     text-align: center;
-    
-    ul {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        display: flex;
-        justify-content: center;
-        gap: 2em;
-
-        li {
-            a {
-                font-size: 2rem;
-            }
-
-            p {
-                margin: 0;
-            }
-        }
-    }
 }
 
-.about {
-    text-align: center;
-
-    .tallImg {
-        display: flex;
-        justify-content: center;
-        
-        img {
-            width: 225px;
-            height: 325px;
-        }
-    }
-
-    .longImg {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-
-        img {
-            width: 450px;
-            height: 300px;
-        }
-    }
+.contact ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    gap: 2em;
 }
 
-@keyframes bounce {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-20px);
-    }
+.contact ul li a {
+    font-size: 2rem;
 }
 
+.contact ul li p {
+    margin: 0;
+}
+
+/* =========================================
+   6. DESKTOP RESPONSIVE BREAKPOINTS
+   ========================================= */
 @media (min-width: 798px) {
     .hide-desktop {
         display: none;
@@ -296,20 +319,24 @@ h3 {
 
     nav ul {
         display: flex;
+        align-items: center;
+        gap: 1.5rem;
         background: none;
-        transform: translateX(0%);
-        position: unset;
-        padding: 1em 0 0 0;
+        border-left: none;
+        transform: translateX(0);
+        position: static;
+        padding: 0;
         height: auto;
         width: auto;
+    }
 
-        li {
-            margin: 0 1em 0 0;
-            a {
-                font-size: 1rem;
-            }
-        }
+    nav ul li {
+        padding: 0;
+        margin: 0;
+    }
 
+    nav ul li a {
+        font-size: 1rem;
     }
 
     .ideals {
@@ -321,10 +348,8 @@ h3 {
 
 @media (min-width: 950px) {
     .code-background {
-        position: relative;
         max-width: 950px;
         left: 50%;
         transform: translateX(-50%);
-
     }
 }
