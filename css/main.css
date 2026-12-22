@@ -1,3 +1,46 @@
+:root {
+    --bg-color: #f3f7f4;    /* Soft sage-white background (less bright than pure weight) */
+    --surface-color: #ffffff;   /* */
+    --text-color: #18241e;  /* Deep forest-charcoal text */
+    --text-muted: #4a5e54;  /* Softer green-gray for paragraphs */
+    --accent-color: #256f4e;    /* Rich forest green */
+    --accent-hover: #1b543b;    /* Darker green on hover */
+    --border-color: rgba(24, 36, 30, 0.14); /* Subtle green-tinted divider line */
+}
+
+[data-theme="dark"] {
+    --bg-color: #0e1612;    /* Deep dark forest slate */
+    --surface-color: #17241e;   /* Elevated dark green surface */
+    --text-color: #e6f0eb;  /* Soft off-white text */
+    --text-muted: #9bb3a7;  /* Muted sage text */
+    --accent-color: #3ecf8e;    /* Crisp emerald green for dark mode contrast */
+    --accent-hover: #2eb87a;    /*  */
+    --border-color: rgba(230, 240, 235, 0.14); /*  */
+}
+
+#theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    padding: 0.35rem 0.85rem;
+    cursor: pointer; 
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--accent-color);
+    background-color: var(--surface-color);
+    border: 1.5px solid var(--accent-color);
+    transition: background-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+#theme-toggle:hover {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
 html {
     scroll-behavior: smooth;
 }
@@ -5,7 +48,7 @@ html {
 section {
     margin-top: 4rem;
     padding-top: 4rem;
-    border-top: 1px solid rgba(0, 0, 0, 0.12);
+    border-top: 1px solid var(--border-color);
 }
 
 #home {
@@ -26,6 +69,7 @@ a {
 nav ul {
     list-style: none;
     background: #fefff5;
+    background-color: var(--surface-color);
     text-align: right;
     margin: 0;
     padding: 2em;
@@ -58,7 +102,10 @@ nav ul {
 header {
     display: flex;
     justify-content: space-between;
-    background: #fefff5;
+    background-color: var(--bg-color);
+    border-bottom: 1px solid var(--border-color);
+    align-items: center;
+    padding: 1rem 2rem;
 
     .my-portfolio {
         padding-top: .4em;
@@ -74,6 +121,10 @@ img {
 
 body {
     font-family: "Space Grotesk";
+    
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .code-background {
@@ -89,7 +140,9 @@ body {
 }
 
 h3 {
-    background-color: #4c9ece;
+    background-color: var(--accent-color);
+    color: #ffffff;
+    
     text-align: center;
     border-radius: 10px;
     width: fit-content;
@@ -97,6 +150,23 @@ h3 {
     position: relative;
     left: 50%;
     transform: translateX(-50%);
+}
+
+[data-theme="dark"] h3,
+[data-theme="dark"] .intro-buttons a {
+    color: #0b1912; /* Dark text on bright emerald buttons for clean readability */
+}
+[data-theme="dark"] #theme-toggle:hover {
+    color: #0b1912;
+}
+
+.intro-buttons a {
+    background-color: var(--accent-color);
+    color: #ffffff;
+}
+
+.intro-buttons a:hover {
+    background-color: var(--accent-hover);
 }
 
 .intro {
@@ -131,7 +201,7 @@ h3 {
     gap: 2em;
 
     a {
-        background-color: #4c9ece;
+        /*background-color: #4c9ece;*/
         padding: 1em 2em;
         border-radius: 10px;
         font-weight: bold;

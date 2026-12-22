@@ -33,6 +33,7 @@
           <li><a href="#projects">Projects</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#contact">Contact</a></li>
+          <li><button id="theme-toggle" aria-label="Toggle Dark Mode">Dark</button></li>
         </ul>
       </nav>
     </header>
@@ -269,6 +270,12 @@
   const menuBtn = document.querySelector('.menu-open');
   const closeBtn = document.querySelector('.menu-close');
   const arrow = document.querySelector('.arrow');
+  
+  const toggleBtn = document.getElementById('theme-toggle');
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem('theme') || 'light';
+  root.setAttribute('data-theme', savedTheme);
+  toggleBtn.textContent = savedTheme == 'dark' ? 'sun' : 'moon';
 
   menuBtn.addEventListener('click', () => {
     menu.classList.add('open')
@@ -276,4 +283,10 @@
   closeBtn.addEventListener('click', () => {
     menu.classList.remove('open')
   })
+  toggleBtn.addEventListener('click', () => {
+    const nextTheme = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', nextTheme);
+    localStorage.setItem('theme', nextTheme);
+    toggleBtn.textContent = nextTheme === 'dark' ? 'sun' : 'moon';
+  });
 </script>
