@@ -327,6 +327,23 @@ nav ul li .menu-close {
     align-items: flex-start;    /* Shrinks each box to fit its text instead of stretching full width */
 }
 
+#show-more-commits {
+    background: transparent;
+    color: var(--accent-color, #4ade80);
+    border: 1px solid var(--accent-color, #4ade80);
+    border-radius: 6px;
+    padding: 0.45rem 0.9rem;
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#show-more-commits:hover {
+    background: var(--accent-color, #4ade80);
+    color: #111;
+}
+
 .skills {
     text-align: center;
 }
