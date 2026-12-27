@@ -172,7 +172,7 @@
       
       <!-- Row 4: The Accused Reverend -->
       <div class="card project-featured">
-        <a href="https://swifty-playz.itch.io/the-accused-reverend">
+        <a href="https://swifty-playz.itch.io/the-accused-reverend" target="_blank" rel="noopener">
           <h4>The Accused Reverend</h4>
         </a>
         <div class="pill-list">
@@ -183,8 +183,6 @@
         </div>
         <img class="project-img" src="images/projects/accusedReverend.png" alt="Screenshot from The Accused Reverend">
       </div>
-      
-      
 <!--
         <h3>Personal Projects</h3>
         <h2>DataMon</h2>
@@ -209,6 +207,25 @@
         <img style="width: px; height: px" src="" alt="Screenshot from RightFlight project">
         -->
 <!--<h3>School Projects</h3> -->
+        <div class="card project-featured">
+          <h4>Other Projects</h4>
+          <div class="pill-list">
+            <a href="https://swifty-playz.github.io/Holly-Jolly-Hunt/" target="_blank" rel="noopener">
+              <span>Holly Jolly Hunt: A webgame made with HTML5 Canvas and JavaScript</span>
+            </a>
+          </div>
+        </div>
+        
+        <div class="card project-featured" style="margin-top: 1.5rem;">
+          <h4>Recent GitHub Activity</h4>
+          <div id="commit-feed" class="pill-list">
+            <span>Loading recent commits...</span>
+          </div>
+          <button id="show-more-commits" style="margin-top: 1rem; display: none;">
+            Show 10 more
+          </button>
+        </div>
+        
       </div>
     </section>
     
@@ -303,23 +320,37 @@
   const menuBtn = document.querySelector('.menu-open');
   const closeBtn = document.querySelector('.menu-close');
   const arrow = document.querySelector('.arrow');
-  
-  const toggleBtn = document.getElementById('theme-toggle');
-  const root = document.documentElement;
-  const savedTheme = localStorage.getItem('theme') || 'light';
-  root.setAttribute('data-theme', savedTheme);
-  toggleBtn.textContent = savedTheme == 'dark' ? 'sun' : 'moon';
-
   menuBtn.addEventListener('click', () => {
     menu.classList.add('open')
   })
   closeBtn.addEventListener('click', () => {
     menu.classList.remove('open')
   })
+  
+  const toggleBtn = document.getElementById('theme-toggle');
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem('theme') || 'light';
+  root.setAttribute('data-theme', savedTheme);
+  toggleBtn.textContent = savedTheme == 'dark' ? 'sun' : 'moon';
   toggleBtn.addEventListener('click', () => {
     const nextTheme = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     root.setAttribute('data-theme', nextTheme);
     localStorage.setItem('theme', nextTheme);
     toggleBtn.textContent = nextTheme === 'dark' ? 'sun' : 'moon';
   });
+  
+  const feedContainer = document.getElementById("commit-feed");
+  const showMoreBtn = document.getElementById("show-more-commits");
+  let allCommits = [];
+  let visibleCount = 0;
+  function renderNextBatch() {
+    const nextBatch = allCommits.slice(visibleCount, visibleCount + 10);
+    nextBatch.forEach(item => {
+      const pill = document.createElement("span");
+      pill.textContent = `${item.repo}: ${item.message} (${item.date})`;
+      feedContainer.appendChild(pill);
+    });
+    visibleCount += nextBatch.length;
+    showMoreBtn.style.display = visibleCount < allCommits.length ? "inline-block" : "none";
+  }
 </script>
