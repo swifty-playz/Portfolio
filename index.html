@@ -353,4 +353,38 @@
     visibleCount += nextBatch.length;
     showMoreBtn.style.display = visibleCount < allCommits.length ? "inline-block" : "none";
   }
+  const user = "swifty-playz";
+  const base = "https://api." + "github" + ".com";
+
+  fetch(`${base}/users/${user}/repos?per_page=100`)
+    .then(res => res.json())
+    .then(repos => Promise.all(
+      repos
+        .filter(repo => !repo.fork)
+        .map(repo =>
+          fetch(`${base}/repos/${user}/${repo.name}/commits?per_page=30`)
+            .then(res => res.ok ? res.json() : [])
+            .then(commits => commits.map(c => ({
+              repo: repo.name,
+              message: c.commit.message.split("\n")[0],
+              rawDate: new Date(c.commit.author.date),
+              date: new Date(c.commit.author.date).toLocaleDateString()
+            })))
+        )
+    ))
+    .then(results => {
+      allCommits = results.flat().sort((a, b) => b.rawDate - a.rawDate);
+      feedContainer.innerHTML = "";
+  
+      if (allCommits.length === 0) {
+        feedContainer.innerHTML = "<span>No public commits found.</span>";
+        return;
+      }
+      renderNextBatch();
+    })
+    .catch(() => {
+      feedContainer.innerHTML = "<span>Unable to load GitHub activity right now.</span>";
+    });
+  
+  showMoreBtn.addEventListener("click", renderNextBatch);
 </script>
